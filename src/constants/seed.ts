@@ -1,0 +1,68 @@
+import type { Transaction } from '../types/transaction';
+
+export const seedTransactions: Transaction[] = [
+  {
+    id: 'txn-1',
+    description: 'Monthly salary',
+    amount: 5200,
+    type: 'income',
+    category: 'Salary',
+    date: '2026-03-28T09:00',
+  },
+  {
+    id: 'txn-2',
+    description: 'Client project milestone',
+    amount: 1800,
+    type: 'income',
+    category: 'Freelance',
+    date: '2026-03-29T11:30',
+  },
+  {
+    id: 'txn-3',
+    description: 'Grocery run',
+    amount: 182.45,
+    type: 'expense',
+    category: 'Groceries',
+    date: '2026-03-29T19:20',
+  },
+  {
+    id: 'txn-4',
+    description: 'Internet and utilities',
+    amount: 240,
+    type: 'expense',
+    category: 'Bills',
+    date: '2026-03-30T08:30',
+  },
+  {
+    id: 'txn-5',
+    description: 'Ride share to coworking',
+    amount: 34.8,
+    type: 'expense',
+    category: 'Transport',
+    date: '2026-03-30T13:05',
+  },
+  {
+    id: 'txn-6',
+    description: 'Gym membership',
+    amount: 89.99,
+    type: 'expense',
+    category: 'Health',
+    date: '2026-03-31T07:00',
+  },
+  {
+    id: 'txn-7',
+    description: 'Movie night',
+    amount: 54.2,
+    type: 'expense',
+    category: 'Entertainment',
+    date: '2026-03-31T21:15',
+  },
+  {
+    id: 'txn-8',
+    description: 'Emergency fund contribution',
+    amount: 450,
+    type: 'expense',
+    category: 'Savings',
+    date: '2026-04-01T10:00',
+  },
+];
