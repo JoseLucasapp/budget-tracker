@@ -32,11 +32,20 @@ export interface TransactionInput {
   category: Category;
 }
 
+export type TransactionSortOption =
+  | 'date-desc'
+  | 'date-asc'
+  | 'amount-desc'
+  | 'amount-asc'
+  | 'description-asc'
+  | 'description-desc';
+
 export interface TransactionFilters {
   type: TransactionType | 'all';
   category: Category | 'all';
   startDate: string;
   endDate: string;
+  sortBy: TransactionSortOption;
 }
 
 export interface ExpenseByCategory {

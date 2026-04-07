@@ -5,4 +5,5 @@ export const DEFAULT_FILTERS: TransactionFilters = {
   category: 'all',
   startDate: '',
   endDate: '',
+  sortBy: 'date-desc',
 };
