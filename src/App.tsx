@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AppHeader } from './components/layout/AppHeader';
 import { AppShell } from './components/layout/AppShell';
 import { SummaryCard } from './components/summary/SummaryCard';
@@ -22,7 +22,9 @@ function App() {
     submitting,
     error,
   } = useBudgetTracker();
+
   const [currentTransaction, setCurrentTransaction] = useState<Transaction | null>(null);
+  const formSectionRef = useRef<HTMLDivElement | null>(null);
 
   const handleDelete = async (id: string) => {
     const confirmed = window.confirm('Delete this transaction?');
@@ -35,6 +37,21 @@ function App() {
 
     if (currentTransaction?.id === id) {
       setCurrentTransaction(null);
+    }
+  };
+
+  const handleEdit = (transaction: Transaction) => {
+    setCurrentTransaction(transaction);
+
+    const isMobile = window.innerWidth < 1280;
+
+    if (isMobile) {
+      requestAnimationFrame(() => {
+        formSectionRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+      });
     }
   };
 
@@ -56,7 +73,7 @@ function App() {
       </section>
 
       <section className="mt-6 grid gap-6 xl:grid-cols-[1.15fr_1.85fr]">
-        <div className="space-y-6">
+        <div ref={formSectionRef} className="space-y-6">
           <TransactionForm
             currentTransaction={currentTransaction}
             submitting={submitting}
@@ -77,7 +94,7 @@ function App() {
         <TransactionList
           transactions={filteredTransactions}
           loading={loading}
-          onEdit={(transaction) => setCurrentTransaction(transaction)}
+          onEdit={handleEdit}
           onDelete={handleDelete}
         />
       </section>
